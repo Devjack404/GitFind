@@ -3,67 +3,88 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Github User Finder</title>
-  <link rel="stylesheet" type="text/css" href="styles.css"> 
+  <title>GitFind | GitHub User Finder</title>
+  <meta name="description" content="Search any GitHub user and see their profile, contribution graph, and top repositories.">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
 </head>
 
-<body> 
+<body>
   <h1>Git User Finder</h1>
-  <div class="container">
+
+  <form class="container" id="searchForm">
     <label for="input">Account Name</label>
     <div class="input-row">
-      <input type="text" id="input" placeholder="Enter username...">
-      <button type="button" id="findBtn">Find Now</button>
+      <input type="text" id="input" placeholder="Enter username..." autocomplete="off" autocapitalize="none" spellcheck="false">
+      <button type="submit" id="findBtn">Find Now</button>
     </div>
-  </div>
+    <p class="message" id="message" role="status"></p>
+  </form>
 
-  <div class="profile-card">
+  <main class="profile-card" id="profileCard" hidden>
     <div class="profile-header">
-      <label for="chs">Choose</label>
-      <select class="profile-selection-page" name="chs" id="chs">
-        <option class="profile-page">Profile</option>
-        <option class="repo-page">Top Repository</option>
+      <label for="pageSelect">Choose</label>
+      <select class="profile-selection-page" id="pageSelect">
+        <option value="profile">Profile</option>
+        <option value="repo">Top Repository</option>
       </select>
     </div>
 
     <div class="profile-identity">
-      <img class="photo" src="https://static.thenounproject.com/png/profile-icon-icon-638636-512.png" alt="foto-avatar">
+      <img class="photo" alt="">
       <div class="profile-info">
-        <h2 class="username">Username</h2>
-        <p class="nameTag">@username</p>
-        <p class="bio">Bio User...</p>
-        <a class="link-account">Visit Profile
-          <svg xmlns="http://www.w3.org/2000/svg" id="svg-link" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 1rem;"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg>
+        <h2 class="username"></h2>
+        <p class="nameTag"></p>
+        <p class="bio"></p>
+        <a class="link-account" target="_blank" rel="noopener">Visit Profile
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" style="width: 1rem;" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 6H5.25A2.25 2.25 0 003 8.25v10.5A2.25 2.25 0 005.25 21h10.5A2.25 2.25 0 0018 18.75V10.5m-10.5 6L21 3m0 0h-5.25M21 3v5.25"></path></svg>
         </a>
       </div>
     </div>
 
-    <div class="profile-stats">
-      <div class="stat">
-        <span class="followers-value stat-value">0</span>
-        <span class="stat-label">Followers</span>
+    <!-- Halaman Profile -->
+    <section class="page" id="profilePage">
+      <div class="profile-stats">
+        <div class="stat">
+          <span class="followers-value stat-value"></span>
+          <span class="stat-label">Followers</span>
+        </div>
+        <div class="stat">
+          <span class="following-value stat-value"></span>
+          <span class="stat-label">Following</span>
+        </div>
+        <div class="stat">
+          <span class="repos-value stat-value"></span>
+          <span class="stat-label">Repos</span>
+        </div>
       </div>
-      <div class="stat">
-        <span class="following-value stat-value">0</span>
-        <span class="stat-label">Following</span>
+
+      <div class="profile-contributions">
+        <h3>Contributions (Last Year)</h3>
+        <p class="note" id="contributionNote"></p>
+        <div class="graph-scroll" id="graphScroll" tabindex="0" role="img" aria-label="Contribution graph">
+          <div class="graph" id="contributionGraph"></div>
+        </div>
       </div>
-      <div class="stat">
-        <span class="repos-value stat-value">0</span>
-        <span class="stat-label">Repos</span>
+
+      <div class="profile-contributions" id="statsBox">
+        <h3>GitHub Stats</h3>
+        <img id="statsImage" alt="GitHub stats card">
       </div>
-    </div>
 
-    <div class="profile-contributions">
-      <h3>Contributions (Last Year)</h3>
-      <img src="https://github-readme-stats.vercel.app/api?username=example&show_icons=true&count_private=true&include_all_commits=true&bg_color=08091a&title_color=c760b0&text_color=f0e6ff&icon_color=e491c9&hide_border=true" id="contributionGraph"  alt="Contribution Graph">
-    </div>
+      <div class="profile-meta">
+        <p class="location-user"></p>
+        <p class="joined"></p>
+      </div>
+    </section>
 
-    <div class="profile-meta">
-      <p class="location-user"> Location</p>
-      <p class="joined"> Joined</p>
-    </div>
-  </div>
+    <!-- Halaman Top Repository -->
+    <section class="page" id="repoPage" hidden>
+      <p class="note" id="repoNote"></p>
+      <ul class="repo-list" id="repoList"></ul>
+    </section>
+  </main>
 
-  <script type="module" src="script.js"></script>
+  <script src="script.js" defer></script>
 </body>
 </html>
