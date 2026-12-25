@@ -66,6 +66,10 @@ favicon.svg    tab icon
 docs/gambar/   screenshots for this README
 ```
 
+## Report bugs
+
+Found a bug? [Open an issue](https://github.com/Devjack404/GitFind/issues/new).
+
 ## License
 
 This project is open source and free to use.
